@@ -7,11 +7,12 @@
       --outline:rgba(216,255,25,.75);
       --shadow: 0 18px 50px rgba(0,0,0,.45);
     }
-
     *{ box-sizing:border-box; }
-    html,body{ height:100%; }
+    html,body{ height:100%;   scroll-behavior: smooth;
+}
     body{
       margin:0;
+      
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       color:var(--text);
       background: var(--bg);
@@ -22,6 +23,7 @@
     .page{
       min-height:100vh;
       position:relative;
+      
       background:
         radial-gradient(1200px 700px at 18% 55%, rgba(216,255,25,.14), transparent 55%),
         radial-gradient(900px 550px at 75% 35%, rgba(216,255,25,.08), transparent 60%),
@@ -85,12 +87,15 @@
       display:flex;
       align-items:center;
       gap:14px;
-      flex-wrap:wrap;
       justify-content:space-between;
       position: fixed;
       top: 0;
       padding: 20px;
-      width: 90%;
+      padding-right: 5%;
+      padding-left: 5%;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.831);
+      z-index: 10;
     }
 
     .pill{
@@ -226,3 +231,242 @@
       .pill{ transition:none; }
       .pill:hover{ transform:none; }
     }
+
+    /* ===== Bottom Mosaic (Image 2) ===== */
+.mosaic{
+  margin-top: 34px;
+  padding-bottom: 40px;
+}
+
+.mosaic-grid{
+  width: min(1120px, 92vw);
+  margin: 0 auto;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1.55fr 1fr 1fr;
+  grid-template-rows: 190px 210px 160px;
+  grid-template-areas:
+    "hero hero stage"
+    "dance info info"
+    "dance passport logo"
+    "location location location";
+}
+
+/* shared card */
+.card{
+  border-radius: 28px;
+  border: 2px solid rgba(216,255,25,.65);
+  background: rgba(0,0,0,.18);
+  box-shadow: 0 20px 60px rgba(0,0,0,.45);
+  overflow: hidden;
+  position: relative;
+}
+
+/* top-left hero */
+.card--hero{
+  grid-area: hero;
+  display:flex;
+  align-items:stretch;
+  background:
+    radial-gradient(800px 260px at 10% 30%, rgba(216,255,25,.35), transparent 60%),
+    linear-gradient(90deg, rgba(216,255,25,.95) 0 44%, rgba(0,0,0,.25) 44% 100%);
+}
+.hero-text{
+  width: 44%;
+  padding: 22px 18px 18px;
+  display:flex;
+  align-items:flex-end;
+}
+.hero-title{
+  color:#090a0b;
+  font-weight:900;
+  letter-spacing:-0.04em;
+  line-height:.88;
+  font-size: clamp(34px, 3.7vw, 56px);
+}
+.hero-photo{
+  flex:1;
+  background:
+    radial-gradient(circle at 65% 30%, rgba(255,255,255,.18), transparent 50%),
+    linear-gradient(135deg, rgba(255,255,255,.10), rgba(0,0,0,.10));
+  filter: grayscale(100%);
+}
+
+/* top-right stage */
+.card--stage{
+  grid-area: stage;
+  background:
+    radial-gradient(400px 220px at 40% 40%, rgba(216,255,25,.18), transparent 65%),
+    linear-gradient(135deg, rgba(255,255,255,.08), rgba(0,0,0,.15));
+}
+.stage-dots{
+  position:absolute;
+  top:14px; right:14px;
+  display:flex; gap:8px;
+}
+.stage-dots span{
+  width:28px; height:28px;
+  border-radius:999px;
+  border:2px solid rgba(216,255,25,.8);
+  color: rgba(216,255,25,.9);
+  display:grid;
+  place-items:center;
+  font-size:12px;
+  font-weight:700;
+  background: rgba(0,0,0,.25);
+}
+
+/* left tall dance image */
+.card--dance{
+  grid-area: dance;
+  background:
+    radial-gradient(700px 450px at 35% 25%, rgba(216,255,25,.22), transparent 60%),
+    linear-gradient(135deg, rgba(255,255,255,.08), rgba(0,0,0,.2));
+  filter: grayscale(100%);
+}
+
+/* right wide info */
+.card--info{
+  grid-area: info;
+  background: rgba(216,255,25,.92);
+  border-color: transparent;
+  color:#0b0c0e;
+}
+.info-top{
+  height:100%;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:18px;
+  padding: 18px 18px 18px 22px;
+}
+.info-h{
+  font-weight:900;
+  letter-spacing:-0.02em;
+  line-height:1.05;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+.info-date{
+  margin-top: 10px;
+  font-weight:900;
+  letter-spacing:-0.02em;
+  font-size: 22px;
+}
+
+/* round arrow buttons */
+.round-btn{
+  width:54px;
+  height:54px;
+  border-radius:999px;
+  border:2px solid rgba(0,0,0,.35);
+  background: transparent;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+.round-btn.dark{
+  border-color: rgba(216,255,25,.7);
+  background: rgba(0,0,0,.25);
+}
+.arrow{
+  width:18px;
+  height:18px;
+  border-right:3px solid currentColor;
+  border-bottom:3px solid currentColor;
+  transform: rotate(135deg); /* left arrow vibe */
+  color: var(--neon-2);
+}
+
+/* bottom passport */
+.card--passport{
+  grid-area: passport;
+  background:
+    radial-gradient(450px 220px at 10% 20%, rgba(216,255,25,.25), transparent 60%),
+    linear-gradient(135deg, rgba(255,255,255,.08), rgba(0,0,0,.2));
+  filter: grayscale(100%);
+}
+.passport-caption{
+  position:absolute;
+  left:18px; bottom:16px;
+  color: rgba(216,255,25,.95);
+  font-weight:700;
+  text-transform: uppercase;
+  letter-spacing:.02em;
+  font-size: 12px;
+  line-height:1.15;
+  text-shadow: 0 10px 18px rgba(0,0,0,.45);
+}
+
+/* logo card */
+.card--logo{
+  grid-area: logo;
+  background: rgba(216,255,25,.92);
+  border-color: transparent;
+  color:#0b0c0e;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.logo-box{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.logo-mark-mini{
+  width:46px; height:46px;
+  border-radius:14px;
+  border:2px solid rgba(0,0,0,.35);
+  display:grid;
+  place-items:center;
+  font-weight:900;
+}
+.logo-text-mini{ line-height:1.05; font-weight:800; }
+.logo-name{ font-size:12px; }
+
+/* location row */
+.card--location{
+  grid-area: location;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 18px 18px;
+  background: rgba(0,0,0,.20);
+}
+.loc-pill{
+  padding: 12px 18px;
+  border-radius:999px;
+  border:2px solid rgba(216,255,25,.65);
+  color: rgba(216,255,25,.95);
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform: uppercase;
+}
+
+/* responsive: stack */
+@media (max-width: 920px){
+  .mosaic-grid{
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 190px 170px 210px 160px 86px;
+    grid-template-areas:
+      "hero hero"
+      "stage stage"
+      "dance info"
+      "passport logo"
+      "location location";
+  }
+}
+@media (max-width: 560px){
+  .mosaic-grid{
+    grid-template-columns: 1fr;
+    grid-template-rows: 190px 170px 210px 200px 160px 86px;
+    grid-template-areas:
+      "hero"
+      "stage"
+      "dance"
+      "info"
+      "passport"
+      "location";
+  }
+  .card{ border-radius: 22px; }
+}

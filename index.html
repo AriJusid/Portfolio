@@ -9,18 +9,19 @@
 
 <body>
   <div class="page">
-    <div class="wrap">
-      <header>
+    <header>
         
 
         <nav class="nav" aria-label="Primary">
             <div class="logo" aria-label="Logo">
-                <div class="pill" aria-hidden="true">    Portfolio</div>
+                <a class="pill" aria-hidden="true" href="#hero">    Portfolio</a>
             </div>
             <div>
-          <a class="pill" href="#">Projects</a>
-          <a class="pill" href="#">Contact</a>
-          <a class="pill icon" href="#" aria-label="Contact">
+          <a class="pill" href="#projects">Projects</a>
+          <a class="pill" href="#contact">Contact</a>
+          <a class="pill icon" 
+   href="https://mail.google.com/mail/?view=cm&to=arijusid1@gmail.com&su=Consulta portfolio!" 
+   target="_blank">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M4 6.5h16v11H4v-11Z" stroke="currentColor" stroke-width="2" />
               <path d="m5 7.5 7 6 7-6" stroke="currentColor" stroke-width="2" />
@@ -29,8 +30,10 @@
           </div>
         </nav>
       </header>
+    <div class="wrap">
+      
 
-      <main class="hero">
+      <main class="hero" id="hero">
         <h1>ARI<br/> JUSID</h1>
 
         <section class="tags-area" aria-label="Highlights">
@@ -51,6 +54,72 @@
           <div class="tag rotateP-10 t-cover">NODE JS</div>
         </section>
       </main>
+      <section class="mosaic" aria-label="Projects mosaic">
+  <div class="mosaic-grid" id="projects">
+    <!-- Top-left big card -->
+    <article class="card card--hero">
+      <div class="hero-text">
+        <div class="hero-title">MY<br/>PROJECTS</div>
+      </div>
+      <div class="hero-photo" aria-hidden="true"></div>
+    </article>
+
+    <!-- Top-right small card -->
+    <article class="card card--stage">
+      <div class="stage-dots" aria-hidden="true">
+        <span>2</span><span>0</span>        <span>2</span><span>6</span>
+
+      </div>
+    </article>
+
+    <!-- Left tall image -->
+    <article class="card card--dance"></article>
+
+    <!-- Right wide info card -->
+    <article class="card card--info">
+      <div class="info-top">
+        <div class="info-lines">
+          <div class="info-h">ОБРАЗОВАТЕЛЬНАЯ<br/>ПРОГРАММА<br/>ДЛЯ ХОРЕОГРАФОВ</div>
+          <div class="info-date">29 ИЮЛЯ – 6 АВГУСТА</div>
+        </div>
+        <button class="round-btn" type="button" aria-label="Back">
+          <span class="arrow" aria-hidden="true"></span>
+        </button>
+      </div>
+    </article>
+
+    <!-- Bottom middle-left small image -->
+    <article class="card card--passport">
+      <div class="passport-caption">получение<br/>свидетельства<br/>гос.образца</div>
+    </article>
+
+    <!-- Bottom middle-right logo-ish card -->
+    <article class="card card--logo">
+      <div class="logo-box">
+        <div class="logo-mark-mini">iD</div>
+        <div class="logo-text-mini">
+          <div class="logo-name">International</div>
+          <div class="logo-name">Dance Center</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Bottom-right location button -->
+    <article class="card card--location" id="contact">
+      <div class="loc-pill">СONTACT</div>
+      <button class="round-btn dark" type="button" aria-label="Open">
+        <a style="height: 100%; width: 100%; display: grid; place-items: center;" 
+   href="https://mail.google.com/mail/?view=cm&to=arijusid1@gmail.com&su=Consulta portfolio!" 
+   target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" aria-hidden="true">
+              <path d="M4 6.5h16v11H4v-11Z" stroke="rgba(216,255,25" stroke-width="2" />
+              <path d="m5 7.5 7 6 7-6" stroke="rgba(216,255,25)" stroke-width="2" />
+            </svg>
+        </a>
+      </button>
+    </article>
+  </div>
+</section>
     </div>
   </div>
 </body>
